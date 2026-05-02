@@ -1,0 +1,165 @@
+cabal-version: 1.12
+
+-- This file has been generated from package.yaml by hpack version 0.34.4.
+--
+-- see: https://github.com/sol/hpack
+
+name:           liburing-hs
+version:        0.1.0.0
+description:    Please see the README on GitHub at <https://github.com/githubuser/liburing-hs#readme>
+homepage:       https://github.com/githubuser/liburing-hs#readme
+bug-reports:    https://github.com/githubuser/liburing-hs/issues
+author:         Author name here
+maintainer:     example@example.com
+copyright:      2020 Author name here
+license:        BSD3
+license-file:   LICENSE
+build-type:     Simple
+extra-source-files:
+    README.md
+    ChangeLog.md
+
+source-repository head
+  type: git
+  location: https://github.com/githubuser/liburing-hs
+
+library
+  exposed-modules:
+      Control.Concurrent.URing
+      Control.Concurrent.URing.Cqe
+      Control.Concurrent.URing.FFI.Internal
+      Control.Concurrent.URing.FFI.IOVec
+      Control.Concurrent.URing.General
+      Control.Concurrent.URing.IO
+      Control.Concurrent.URing.Prep
+      Control.Concurrent.URing.Sqe
+      Control.Concurrent.URing.URing
+  other-modules:
+      Paths_liburing_hs
+  hs-source-dirs:
+      src
+  ghc-options: -O2
+  c-sources:
+      src/Control/Concurrent/URing/FFI/uring.c
+  extra-libraries:
+      uring
+  build-depends:
+      base >=4.7 && <5
+    , bytestring
+    , exceptions
+    , mtl
+    , transformers
+    , unix
+    , unliftio-core
+  default-language: Haskell2010
+
+executable bench
+  main-is: Main.hs
+  other-modules:
+      Paths_liburing_hs
+  hs-source-dirs:
+      bench
+  ghc-options: -threaded -rtsopts -with-rtsopts=-N -O2
+  extra-libraries:
+      uring
+  build-depends:
+      base >=4.7 && <5
+    , bytestring
+    , exceptions
+    , liburing-hs
+    , mtl
+    , optparse-simple
+    , transformers
+    , unix
+    , unliftio-core
+  default-language: Haskell2010
+
+executable copy-exe
+  main-is: Copy.hs
+  other-modules:
+      Paths_liburing_hs
+  hs-source-dirs:
+      example/copy
+  ghc-options: -threaded -rtsopts -with-rtsopts=-N -O2
+  extra-libraries:
+      uring
+  build-depends:
+      base >=4.7 && <5
+    , bytestring
+    , exceptions
+    , liburing-hs
+    , mtl
+    , transformers
+    , unix
+  default-language: Haskell2010
+
+executable liburing-hs-exe
+  main-is: Main.hs
+  other-modules:
+      Read
+      Write
+      Paths_liburing_hs
+  hs-source-dirs:
+      example
+  ghc-options: -threaded -rtsopts -with-rtsopts=-N
+  extra-libraries:
+      uring
+  build-depends:
+      base >=4.7 && <5
+    , bytestring
+    , exceptions
+    , liburing-hs
+    , mtl
+    , network
+    , transformers
+    , unix
+    , unliftio-core
+  default-language: Haskell2010
+
+executable lorem
+  main-is: Main.hs
+  other-modules:
+      Paths_liburing_hs
+  hs-source-dirs:
+      example/lorem
+  ghc-options: -threaded -rtsopts -with-rtsopts=-N -O2
+  extra-libraries:
+      uring
+  build-depends:
+      base >=4.7 && <5
+    , bytestring
+    , exceptions
+    , liburing-hs
+    , mtl
+    , transformers
+    , unix
+    , unliftio-core
+  default-language: Haskell2010
+
+test-suite liburing-hs-test
+  type: exitcode-stdio-1.0
+  main-is: Spec.hs
+  other-modules:
+      Common
+      Cqe
+      Drain
+      Read
+      Write
+      Paths_liburing_hs
+  hs-source-dirs:
+      test
+  ghc-options: -threaded -rtsopts -with-rtsopts=-N
+  extra-libraries:
+      uring
+  build-depends:
+      base >=4.7 && <5
+    , bytestring
+    , exceptions
+    , hspec
+    , liburing-hs
+    , mtl
+    , tasty-hspec
+    , transformers
+    , unix
+    , unliftio-core
+  default-language: Haskell2010

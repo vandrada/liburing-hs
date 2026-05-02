@@ -1,0 +1,6 @@
+.stack-work/
+*~
+test*.txt
+*.prof
+*.hp
+*.svg

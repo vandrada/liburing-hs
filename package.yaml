@@ -1,0 +1,104 @@
+name:                liburing-hs
+version:             0.1.0.0
+github:              "githubuser/liburing-hs"
+license:             BSD3
+author:              "Author name here"
+maintainer:          "example@example.com"
+copyright:           "2020 Author name here"
+
+extra-source-files:
+- README.md
+- ChangeLog.md
+
+# Metadata used when publishing your package
+# synopsis:            Short description of your package
+# category:            Web
+
+# To avoid duplicated efforts in documentation and dealing with the
+# complications of embedding Haddock markup inside cabal files, it is
+# common to point users to the README.md file.
+description:         Please see the README on GitHub at <https://github.com/githubuser/liburing-hs#readme>
+
+dependencies:
+- base >= 4.7 && < 5
+- exceptions
+- transformers
+- mtl
+- unix
+- bytestring
+
+extra-libraries:
+  - uring
+
+library:
+  source-dirs: src
+  c-sources: src/Control/Concurrent/URing/FFI/uring.c
+  ghc-options:
+  - -O2
+  dependencies:
+  - unix
+  - bytestring
+  - unliftio-core
+
+executables:
+  liburing-hs-exe:
+    main:                Main.hs
+    source-dirs:         example
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    dependencies:
+    - liburing-hs
+    - network
+    - unliftio-core
+
+  bench:
+    main: Main.hs
+    source-dirs: bench
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    - -O2
+    dependencies:
+    - liburing-hs
+    - optparse-simple
+    - unliftio-core
+
+  lorem:
+    main: Main.hs
+    source-dirs: example/lorem
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    - -O2
+    dependencies:
+    - liburing-hs
+    - unliftio-core
+
+  copy-exe:
+    main: Copy.hs
+    source-dirs: example/copy
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    - -O2
+    dependencies:
+    - liburing-hs
+
+tests:
+  liburing-hs-test:
+    main:                Spec.hs
+    source-dirs:         test
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    dependencies:
+    - liburing-hs
+    - tasty-hspec
+    - unliftio-core
+    - hspec

@@ -1,0 +1,10 @@
+cradle:
+  stack:
+    - path: "./src"
+      component: "liburing-hs:lib"
+    - path: "./bench"
+      component: "liburing-hs:exe:bench"
+    - path: "./example"
+      component: "liburing-hs:exe:liburing-hs-exe"
+    - path: "./test"
+      component: "liburing-hs:test:liburing-hs-test"
